@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Task Management System</h1>
+    <p class="lead">Organize your tasks efficiently and boost your productivity</p>
+    
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <i class="bi bi-list-task display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">Manage Tasks</h5>
+                    <p class="card-text">Create, edit, and organize your daily tasks with ease.</p>
+                    <a asp-controller="Task" asp-action="Index" class="btn btn-primary">View Tasks</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <i class="bi bi-plus-circle display-4 text-success"></i>
+                    <h5 class="card-title mt-3">Add New Task</h5>
+                    <p class="card-text">Quickly add new tasks to your list and set priorities.</p>
+                    <a asp-controller="Task" asp-action="Create" class="btn btn-success">Create Task</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <i class="bi bi-code-square display-4 text-info"></i>
+                    <h5 class="card-title mt-3">API Access</h5>
+                    <p class="card-text">Integrate with our RESTful API for custom applications.</p>
+                    <a href="/api/TasksApi" class="btn btn-info" target="_blank">API Docs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h3>Features</h3>
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <i class="bi bi-check-circle text-success"></i> Task Completion
+            </div>
+            <div class="col-md-3">
+                <i class="bi bi-flag text-warning"></i> Priority Levels
+            </div>
+            <div class="col-md-3">
+                <i class="bi bi-calendar-date text-info"></i> Due Dates
+            </div>
+            <div class="col-md-3">
+                <i class="bi bi-folder text-primary"></i> Categories
+            </div>
+        </div>
+    </div>
+</div>

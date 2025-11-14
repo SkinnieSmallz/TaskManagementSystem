@@ -1,0 +1,86 @@
+@model TaskItem
+@{
+    ViewData["Title"] = "Task Details";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header @(Model.IsCompleted ? "bg-success text-white" : "bg-primary text-white")">
+                <h3 class="mb-0">
+                    @if (Model.IsCompleted)
+                    {
+                        <i class="bi bi-check-circle-fill"></i>
+                    }
+                    else
+                    {
+                        <i class="bi bi-circle"></i>
+                    }
+                    @Model.Title
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Status:</strong>
+                        @if (Model.IsCompleted)
+                        {
+                            <span class="badge bg-success">Completed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning">Pending</span>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Priority:</strong>
+                        <span class="badge 
+                            @(Model.Priority == "High" ? "bg-danger" : 
+                              Model.Priority == "Medium" ? "bg-warning" : "bg-info")">
+                            @Model.Priority
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Description:</strong>
+                    <p>@(string.IsNullOrEmpty(Model.Description) ? "No description provided." : Model.Description)</p>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Category:</strong> @Model.Category
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Created Date:</strong> @Model.CreatedDate.ToString("MMM dd, yyyy hh:mm tt")
+                    </div>
+                </div>
+                
+                @if (Model.DueDate.HasValue)
+                {
+                    <div class="mb-3">
+                        <strong>Due Date:</strong> 
+                        <span class="@(Model.DueDate.Value < DateTime.Now && !Model.IsCompleted ? "text-danger fw-bold" : "")">
+                            @Model.DueDate.Value.ToString("MMM dd, yyyy hh:mm tt")
+                        </span>
+                        @if (Model.DueDate.Value < DateTime.Now && !Model.IsCompleted)
+                        {
+                            <span class="badge bg-danger">Overdue</span>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="card-footer">
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Edit
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "About";
+}
+
+<div class="container">
+    <h1 class="display-5">About Task Management System</h1>
+    <hr />
+    
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <h3>Project Overview</h3>
+            <p class="lead">
+                This is a full-stack ASP.NET Core MVC application designed for managing tasks efficiently.
+            </p>
+            
+            <h4 class="mt-4">Technologies Used</h4>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>Backend:</strong> ASP.NET Core MVC (.NET 8)</li>
+                <li class="list-group-item"><strong>Data Access:</strong> ADO.NET with SQL Server</li>
+                <li class="list-group-item"><strong>Frontend:</strong> HTML, CSS, JavaScript, Bootstrap 5</li>
+                <li class="list-group-item"><strong>API:</strong> RESTful Web API</li>
+                <li class="list-group-item"><strong>Icons:</strong> Bootstrap Icons</li>
+            </ul>
+
+            <h4 class="mt-4">Key Features</h4>
+            <ul>
+                <li>Create, Read, Update, and Delete (CRUD) operations for tasks</li>
+                <li>Task categorization and priority management</li>
+                <li>Due date tracking</li>
+                <li>Task completion status</li>
+                <li>RESTful API for external integrations</li>
+                <li>Responsive design with Bootstrap 5</li>
+            </ul>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">API Endpoints</h5>
+                    <ul class="list-unstyled">
+                        <li><code>GET /api/TasksApi</code></li>
+                        <li><code>GET /api/TasksApi/{id}</code></li>
+                        <li><code>POST /api/TasksApi</code></li>
+                        <li><code>PUT /api/TasksApi/{id}</code></li>
+                        <li><code>DELETE /api/TasksApi/{id}</code></li>
+                        <li><code>POST /api/TasksApi/{id}/toggle</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
